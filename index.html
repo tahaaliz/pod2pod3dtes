@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pod2Pod | فروشگاه تخصصی</title>
+<meta name="description" content="Pod2Pod — فروشگاه تخصصی پاد و ویپ (نسخه نمایشی)">
+<meta name="theme-color" content="#07101f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2322b8ff'/%3E%3Ctext x='32' y='45' font-size='38' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="lock">
+
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gt">
+  <div class="gb">
+    <div class="logo"><i>P</i>pod2pod</div>
+    <h2 id="gt" data-t="gt">تأیید سن</h2>
+    <p data-t="gp">این وب‌سایت ممکن است شامل اطلاعات مربوط به کالاهای دارای محدودیت سنی باشد. برای ادامه، تأیید کنید که به سن قانونی محل اقامت خود رسیده‌اید. این تأیید به‌تنهایی جایگزین احراز هویت یا الزامات قانونی نیست.</p>
+    <div class="btns"><button class="btn p" id="ok" data-t="gok">تأیید و ورود</button><button class="btn" id="no" data-t="gno">خروج</button></div>
+    <small data-t="gs">نسخه نمایشی — خرید واقعی و پرداخت فعال نیست.</small>
+  </div>
+</div>
+
+<header><div class="wrap">
+  <a class="logo" href="#home"><i>P</i>pod2pod</a>
+  <nav>
+    <a href="#home" data-t="n1">خانه</a><a href="#categories" data-t="n2">دسته‌بندی‌ها</a><a href="#products" data-t="n3">محصولات</a><a href="#about" data-t="n4">درباره ما</a>
+  </nav>
+  <div class="acts">
+    <button class="ib" id="menub" aria-label="Menu" aria-expanded="false">☰</button>
+    <button class="ib" id="cartb" data-open="cart"><span data-t="cart">سبد</span><b id="cn">0</b></button>
+    <button class="ib" id="favb" aria-label="Favorites" data-open="fav"><span>♡</span><b id="fc" hidden>0</b></button>
+    <button class="ib" id="userb" aria-label="Account" data-open="login">☺</button>
+    <button class="ib" id="langb">EN</button>
+    <button class="ib" id="themeb" aria-label="Theme">◐</button>
+  </div>
+</div></header>
+
+<main class="wrap" id="home">
+  <div class="hero">
+    <div>
+      <span class="pill" data-t="pill">هویت تازه، تجربه‌ای متفاوت</span>
+      <h1><span data-t="h1a">دنیای Pod2Pod</span><br><em data-t="h1b">در یک نگاه</em></h1>
+      <p class="lead" data-t="lead">به فروشگاه Pod2Pod خوش آمدید. دسته‌بندی‌ها را مرور کنید و اطلاعات محصولات را در یک تجربه ساده، منظم و مدرن ببینید.</p>
+      <div class="btns"><a class="btn p" href="#products" data-t="b1">مشاهده محصولات</a><a class="btn" href="#categories" data-t="b2">دسته‌بندی‌ها</a></div>
+      <div class="stats">
+        <div><b id="st1">04</b><span data-t="s1">دسته‌بندی اصلی</span></div>
+        <div><b id="st2">05</b><span data-t="s2">محصول نمایشی</span></div>
+        <div><b>RTL / LTR</b><span data-t="s3">دو زبان</span></div>
+      </div>
+    </div>
+    <div class="stage" id="stage">
+      <canvas id="c" aria-label="Pod2Pod 3D"></canvas>
+      <div class="hint"><b id="fn">آبی یخی</b><span data-t="hint">بکشید و بچرخانید</span></div>
+      <div class="fallback" id="fb">نمایش سه‌بعدی روی این دستگاه فعال نشد.</div>
+      <div class="flavors" id="fl">
+      </div>
+    </div>
+  </div>
+
+  <section id="categories">
+    <div class="sh"><div><h2 data-t="ch">دسته‌بندی محصولات</h2><p data-t="cs">مسیر موردنظرت را برای مرور کاتالوگ انتخاب کن</p></div><a href="#products" data-t="all">همه محصولات ←</a></div>
+    <div class="cats" id="cats"></div>
+  </section>
+
+  <section id="products">
+    <div class="sh"><div><h2 data-t="ph">محصولات منتخب</h2><p data-t="ps">اطلاعات نمونه برای نمایش رابط فروشگاه</p></div><a id="cnt" style="pointer-events:none"></a></div>
+    <div class="tools">
+      <input id="q" type="search">
+      <select id="sort"><option value="def" data-t="o1">مرتب‌سازی پیش‌فرض</option><option value="asc" data-t="o2">ارزان‌ترین</option><option value="desc" data-t="o3">گران‌ترین</option></select>
+      <select id="cat"></select>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="about">
+    <div class="cta">
+      <div><h3 data-t="ah">Pod2Pod؛ تجربه‌ای منظم برای مرور محصولات</h3><p data-t="ap">این نسخه، پیش‌نمایش فرانت‌اند فروشگاه است. اتصال به موجودی، حساب کاربری، ارسال و پرداخت واقعی پس از راه‌اندازی بک‌اند انجام می‌شود.</p></div>
+      <button class="btn" id="contact" data-open="contact" data-t="ab">ارتباط با ما</button>
+    </div>
+  </section>
+</main>
+<main class="wrap" id="pv" hidden></main>
+
+<footer><div class="wrap">
+  <div class="fg">
+    <div><a class="logo" href="#home" style="display:inline-flex"><i>P</i>pod2pod</a><p data-t="fd">فروشگاه آنلاین Pod2Pod — نسخه نمایشی رابط کاربری.</p></div>
+    <div><h4 data-t="fq">دسترسی سریع</h4><a href="#home" data-t="n1">خانه</a><a href="#categories" data-t="n2">دسته‌بندی‌ها</a><a href="#products" data-t="n3">محصولات</a></div>
+    <div><h4 data-t="fh">راهنما</h4><a href="#" data-open="contact" data-t="f5">تماس با ما</a><a href="#" data-open="terms" data-t="f6">قوانین و مقررات</a></div>
+  </div>
+  <div class="copy"><span>© 2026 Pod2Pod</span><span data-t="rights">تمامی حقوق محفوظ است.</span></div>
+</div></footer>
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dt"><div class="dh"><h3 id="dt"></h3><button class="ib" data-close aria-label="Close">✕</button></div><div class="dl" id="dl"></div><div class="df" id="df"></div></aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mb" id="mb"></div></div>
+<button class="top" id="top" aria-label="Top">↑</button>
+<div class="cfgbar" id="cfgbar" hidden></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="logo-data.js"></script>
+<script src="hero3d.js"></script>
+<script type="application/json" id="cfg">{
+  "_help": "Edit this file to change the store. Write image FILE NAMES only (e.g. \"logo.png\") and upload the files into the img/ folder next to index.html. Leave \"\" to use the built-in look. A flavor needs only an id, names and one color; its theme is derived automatically (optional \"theme\" overrides: a2, bg, bg2, logoHue).",
+  "images": {
+    "_help": "logo = big round logo on the 3D pod badge; icon = small square icon for header, footer, age gate and browser tab; logoRecolor = true tints the logo with each flavor color.",
+    "logo": "",
+    "icon": "",
+    "logoRecolor": false
+  },
+  "flavors": [
+    {
+      "id": "ice",
+      "fa": "آبی یخی",
+      "en": "Ice blue",
+      "color": "#22b8ff",
+      "theme": {
+        "a2": "#1568ff",
+        "bg": "#07101f",
+        "bg2": "#0b2a4d",
+        "logoHue": 0
+      }
+    },
+    {
+      "id": "straw",
+      "fa": "توت‌فرنگی",
+      "en": "Strawberry",
+      "color": "#ff4fa3",
+      "theme": {
+        "a2": "#c2185b",
+        "bg": "#14060f",
+        "bg2": "#4a1236",
+        "logoHue": 135
+      }
+    },
+    {
+      "id": "grape",
+      "fa": "انگور",
+      "en": "Grape",
+      "color": "#a45cff",
+      "theme": {
+        "a2": "#5b2bd6",
+        "bg": "#0d0a1e",
+        "bg2": "#2d1a5e",
+        "logoHue": 75
+      }
+    },
+    {
+      "id": "mint",
+      "fa": "نعنا",
+      "en": "Mint",
+      "color": "#2fe6a6",
+      "theme": {
+        "a2": "#0aa37a",
+        "bg": "#05130e",
+        "bg2": "#0b3d2e",
+        "logoHue": -35
+      }
+    }
+  ],
+  "categories": [
+    {
+      "id": "disp",
+      "icon": "▣",
+      "fa": "پاد یک‌بارمصرف",
+      "en": "Disposable pods",
+      "faDesc": "کاتالوگ محصولات یک‌بارمصرف",
+      "enDesc": "Catalog of disposable products"
+    },
+    {
+      "id": "salt",
+      "icon": "◈",
+      "fa": "سالت و جویس",
+      "en": "Salt & juice",
+      "faDesc": "اطلاعات و مشخصات مایعات",
+      "enDesc": "E-liquid info and specs"
+    },
+    {
+      "id": "sys",
+      "icon": "▤",
+      "fa": "پاد سیستم",
+      "en": "Pod systems",
+      "faDesc": "دستگاه‌ها و سیستم‌های پاد",
+      "enDesc": "Pod devices and systems"
+    },
+    {
+      "id": "vape",
+      "icon": "⌁",
+      "fa": "ویپ",
+      "en": "Vape",
+      "faDesc": "کاتالوگ دستگاه‌های ویپ",
+      "enDesc": "Catalog of vape devices"
+    }
+  ],
+  "products": [
+    {
+      "id": "A",
+      "cat": "disp",
+      "price": 890000,
+      "image": "",
+      "flavorImages": {},
+      "flavors": [
+        "ice",
+        "straw",
+        "grape",
+        "mint"
+      ],
+      "fa": {
+        "name": "پاد سری A",
+        "desc": "نمونه نمایشی محصول؛ مشخصات نهایی پس از تأیید تأمین‌کننده است."
+      },
+      "en": {
+        "name": "Pod Series A",
+        "desc": "Demo product; final specs are confirmed by the supplier."
+      }
+    },
+    {
+      "id": "B",
+      "cat": "salt",
+      "price": 640000,
+      "image": "",
+      "flavors": [
+        "ice",
+        "straw",
+        "grape"
+      ],
+      "fa": {
+        "name": "جویس سری B",
+        "desc": "اطلاعات نمونه برای نمایش کارت و صفحه محصول."
+      },
+      "en": {
+        "name": "Juice Series B",
+        "desc": "Sample data to preview the product card and page."
+      }
+    },
+    {
+      "id": "C",
+      "cat": "sys",
+      "price": 2450000,
+      "image": "",
+      "flavors": [
+        "ice",
+        "mint"
+      ],
+      "fa": {
+        "name": "پاد سیستم C",
+        "desc": "صفحه محصول با ساختار قابل جایگزینی با داده API."
+      },
+      "en": {
+        "name": "Pod System C",
+        "desc": "Product page whose data can be replaced by an API."
+      }
+    },
+    {
+      "id": "D",
+      "cat": "vape",
+      "price": 3980000,
+      "image": "",
+      "flavors": [
+        "ice",
+        "grape"
+      ],
+      "fa": {
+        "name": "دستگاه سری D",
+        "desc": "مشخصات این محصول صرفاً داده آزمایشی رابط کاربری است."
+      },
+      "en": {
+        "name": "Device Series D",
+        "desc": "Specs here are test UI data only."
+      }
+    },
+    {
+      "id": "E",
+      "cat": "sys",
+      "price": 3150000,
+      "image": "",
+      "flavors": [
+        "ice",
+        "straw",
+        "grape",
+        "mint"
+      ],
+      "fa": {
+        "name": "کیت پاد E",
+        "desc": "نمونه پنجم برای تست فیلتر، جستجو و سبد خرید."
+      },
+      "en": {
+        "name": "Pod Kit E",
+        "desc": "Fifth sample to test filter, search and cart."
+      }
+    }
+  ]
+}</script>
+<script src="app.js"></script>
+</body>
+</html>

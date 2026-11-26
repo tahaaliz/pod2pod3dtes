@@ -1,0 +1,191 @@
+{
+  "_help": "Edit this file to change the store. Write image FILE NAMES only (e.g. \"logo.png\") and upload the files into the img/ folder next to index.html. Leave \"\" to use the built-in look. A flavor needs only an id, names and one color; its theme is derived automatically (optional \"theme\" overrides: a2, bg, bg2, logoHue).",
+  "images": {
+    "_help": "logo = big round logo on the 3D pod badge; icon = small square icon for header, footer, age gate and browser tab; logoRecolor = true tints the logo with each flavor color.",
+    "logo": "",
+    "icon": "",
+    "logoRecolor": false
+  },
+  "flavors": [
+    {
+      "id": "ice",
+      "fa": "آبی یخی",
+      "en": "Ice blue",
+      "color": "#22b8ff",
+      "theme": {
+        "a2": "#1568ff",
+        "bg": "#07101f",
+        "bg2": "#0b2a4d",
+        "logoHue": 0
+      }
+    },
+    {
+      "id": "straw",
+      "fa": "توت‌فرنگی",
+      "en": "Strawberry",
+      "color": "#ff4fa3",
+      "theme": {
+        "a2": "#c2185b",
+        "bg": "#14060f",
+        "bg2": "#4a1236",
+        "logoHue": 135
+      }
+    },
+    {
+      "id": "grape",
+      "fa": "انگور",
+      "en": "Grape",
+      "color": "#a45cff",
+      "theme": {
+        "a2": "#5b2bd6",
+        "bg": "#0d0a1e",
+        "bg2": "#2d1a5e",
+        "logoHue": 75
+      }
+    },
+    {
+      "id": "mint",
+      "fa": "نعنا",
+      "en": "Mint",
+      "color": "#2fe6a6",
+      "theme": {
+        "a2": "#0aa37a",
+        "bg": "#05130e",
+        "bg2": "#0b3d2e",
+        "logoHue": -35
+      }
+    }
+  ],
+  "categories": [
+    {
+      "id": "disp",
+      "icon": "▣",
+      "fa": "پاد یک‌بارمصرف",
+      "en": "Disposable pods",
+      "faDesc": "کاتالوگ محصولات یک‌بارمصرف",
+      "enDesc": "Catalog of disposable products"
+    },
+    {
+      "id": "salt",
+      "icon": "◈",
+      "fa": "سالت و جویس",
+      "en": "Salt & juice",
+      "faDesc": "اطلاعات و مشخصات مایعات",
+      "enDesc": "E-liquid info and specs"
+    },
+    {
+      "id": "sys",
+      "icon": "▤",
+      "fa": "پاد سیستم",
+      "en": "Pod systems",
+      "faDesc": "دستگاه‌ها و سیستم‌های پاد",
+      "enDesc": "Pod devices and systems"
+    },
+    {
+      "id": "vape",
+      "icon": "⌁",
+      "fa": "ویپ",
+      "en": "Vape",
+      "faDesc": "کاتالوگ دستگاه‌های ویپ",
+      "enDesc": "Catalog of vape devices"
+    }
+  ],
+  "products": [
+    {
+      "id": "A",
+      "cat": "disp",
+      "price": 890000,
+      "image": "",
+      "flavorImages": {},
+      "flavors": [
+        "ice",
+        "straw",
+        "grape",
+        "mint"
+      ],
+      "fa": {
+        "name": "پاد سری A",
+        "desc": "نمونه نمایشی محصول؛ مشخصات نهایی پس از تأیید تأمین‌کننده است."
+      },
+      "en": {
+        "name": "Pod Series A",
+        "desc": "Demo product; final specs are confirmed by the supplier."
+      }
+    },
+    {
+      "id": "B",
+      "cat": "salt",
+      "price": 640000,
+      "image": "",
+      "flavors": [
+        "ice",
+        "straw",
+        "grape"
+      ],
+      "fa": {
+        "name": "جویس سری B",
+        "desc": "اطلاعات نمونه برای نمایش کارت و صفحه محصول."
+      },
+      "en": {
+        "name": "Juice Series B",
+        "desc": "Sample data to preview the product card and page."
+      }
+    },
+    {
+      "id": "C",
+      "cat": "sys",
+      "price": 2450000,
+      "image": "",
+      "flavors": [
+        "ice",
+        "mint"
+      ],
+      "fa": {
+        "name": "پاد سیستم C",
+        "desc": "صفحه محصول با ساختار قابل جایگزینی با داده API."
+      },
+      "en": {
+        "name": "Pod System C",
+        "desc": "Product page whose data can be replaced by an API."
+      }
+    },
+    {
+      "id": "D",
+      "cat": "vape",
+      "price": 3980000,
+      "image": "",
+      "flavors": [
+        "ice",
+        "grape"
+      ],
+      "fa": {
+        "name": "دستگاه سری D",
+        "desc": "مشخصات این محصول صرفاً داده آزمایشی رابط کاربری است."
+      },
+      "en": {
+        "name": "Device Series D",
+        "desc": "Specs here are test UI data only."
+      }
+    },
+    {
+      "id": "E",
+      "cat": "sys",
+      "price": 3150000,
+      "image": "",
+      "flavors": [
+        "ice",
+        "straw",
+        "grape",
+        "mint"
+      ],
+      "fa": {
+        "name": "کیت پاد E",
+        "desc": "نمونه پنجم برای تست فیلتر، جستجو و سبد خرید."
+      },
+      "en": {
+        "name": "Pod Kit E",
+        "desc": "Fifth sample to test filter, search and cart."
+      }
+    }
+  ]
+}
